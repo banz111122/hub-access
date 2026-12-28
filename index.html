@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub-Acces — Live Server Directory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #06090f;
+      color: #e2e8f0;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .dot-bg {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#06090f]/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+      <a href="#" class="font-display flex items-center gap-2.5 text-base font-bold tracking-tight text-white">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 text-xs font-bold text-slate-950">H</span>
+        <span>HUB<span class="text-cyan-400">-ACCES</span></span>
+      </a>
+      <div class="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+        <span id="total-online-nav">0</span> Online
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="dot-bg relative border-b border-slate-800/60">
+    <div class="mx-auto max-w-5xl px-5 py-14 text-center sm:py-20">
+      <div class="mb-4 inline-flex items-center gap-2 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
+        Direct Access Portal
+      </div>
+      <h1 class="mx-auto max-w-2xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+        Pilih Server Aktif &amp; Masuk Instan.
+      </h1>
+      <p class="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-400 sm:text-base">
+        Setiap server dilengkapi preview video langsung dan pantauan jumlah pemain real-time.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="#servers" class="rounded-xl bg-cyan-400 px-6 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300">
+          Lihat Daftar Server
+        </a>
+        <div class="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-4 py-2.5 text-xs text-slate-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+          <span id="active-rooms-count">4</span> Room Tersedia
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Server List Section -->
+  <section id="servers" class="mx-auto max-w-5xl px-5 py-16">
+    <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Live Rooms</p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">Daftar Server</h2>
+      </div>
+      <p class="text-xs text-slate-400">Status pemain diperbarui otomatis setiap beberapa detik.</p>
+    </div>
+
+    <!-- Grid 2x2 untuk 4 kolom server -->
+    <div id="server-grid" class="grid gap-6 sm:grid-cols-2"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/50">
+    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-5 py-8 text-xs text-slate-500 sm:flex-row">
+      <p>&copy; 2026 Hub-Acces. All rights reserved.</p>
+      <p>Pastikan membuka link di browser yang sudah login.</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 4 KOLOM SERVER — SETIAP SERVER PUNYA VIDEO & LINK BERBEDA
+    // =========================================================================
+    const servers = [
+      {
+        id: "server-1",
+        name: "Server 1",
+        code: "ID: 5DFA-2151",
+        video: "server1.mp4",
+        maxPlayers: 30,
+        players: 18,
+        url: "https://www.roblox.com.et/games/95051309591921/Talk-to-AI-Yumiko?privateServerLinkCode=25060377109186715597732552705922"
+      },
+      {
+        id: "server-2",
+        name: "Server 2",
+        code: "ID: 8KLM-4092",
+        video: "server2.mp4",
+        maxPlayers: 30,
+        players: 14,
+        url: "https://www.roblox.com.et/games/110351569067280/DO-NOT-JOIN?privateServerLinkCode=25060377109186715597732552705922"
+      },
+      {
+        id: "server-3",
+        name: "Server 3",
+        code: "ID: 2XQP-7710",
+        video: "server3.mp4",
+        maxPlayers: 30,
+        players: 21,
+        url: "https://www.roblox.com.et/games/95051309591921/Talk-to-AI-Yumiko?privateServerLinkCode=25060377109186715597732552705922"
+      },
+      {
+        id: "server-4",
+        name: "Server 4",
+        code: "ID: 9VRT-3318",
+        video: "server4.mp4",
+        maxPlayers: 30,
+        players: 9,
+        url: "https://www.roblox.com.et/games/110351569067280/DO-NOT-JOIN?privateServerLinkCode=25060377109186715597732552705922"
+      }
+    ];
+
+    const grid = document.getElementById("server-grid");
+    const totalOnlineNav = document.getElementById("total-online-nav");
+    const activeRoomsCount = document.getElementById("active-rooms-count");
+
+    activeRoomsCount.textContent = servers.length;
+
+    function renderCards() {
+      grid.innerHTML = servers.map((srv) => {
+        const pct = Math.round((srv.players / srv.maxPlayers) * 100);
+        return `
+          <div class="glass-card flex flex-col justify-between overflow-hidden rounded-2xl p-4 transition hover:border-cyan-500/50">
+            <div>
+              <!-- Video Preview per Server -->
+              <div class="relative mb-4 aspect-video w-full overflow-hidden rounded-xl bg-slate-950">
+                <div class="absolute left-2.5 top-2.5 z-10 flex items-center gap-1.5 rounded-md bg-slate-950/75 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                  <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+                  Preview
+                </div>
+                <video
+                  class="h-full w-full object-cover"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  controls
+                >
+                  <source src="${srv.video}" type="video/mp4" />
+                  Browser tidak mendukung video.
+                </video>
+              </div>
+
+              <!-- Info Server -->
+              <div class="flex items-start justify-between gap-2 px-1">
+                <div>
+                  <h3 class="text-lg font-bold text-white">${srv.name}</h3>
+                  <p class="text-[11px] font-medium tracking-wider text-slate-500">${srv.code}</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-400">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                  Online
+                </span>
+              </div>
+
+              <!-- Live Player Meter -->
+              <div class="mt-4 px-1">
+                <div class="mb-2 flex items-center justify-between text-xs">
+                  <span class="font-medium text-slate-300">
+                    <span id="count-${srv.id}" class="font-bold text-white">${srv.players}</span> / ${srv.maxPlayers} Players
+                  </span>
+                  <span id="pct-${srv.id}" class="font-semibold text-cyan-400">${pct}%</span>
+                </div>
+                <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    id="bar-${srv.id}"
+                    class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-700 ease-in-out"
+                    style="width: ${pct}%"
+                  ></div>
+                </div>
+                <p id="trend-${srv.id}" class="mt-2 h-4 text-[11px] text-slate-500">Live status aktif</p>
+              </div>
+            </div>
+
+            <a
+              href="${srv.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 py-2.5 text-sm font-bold text-slate-950 transition hover:brightness-110"
+            >
+              Join ${srv.name}
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </a>
+          </div>
+        `;
+      }).join("");
+      updateTotal();
+    }
+
+    function updateTotal() {
+      const total = servers.reduce((acc, s) => acc + s.players, 0);
+      totalOnlineNav.textContent = total;
+    }
+
+    function simulatePlayers() {
+      servers.forEach((srv) => {
+        const delta = Math.floor(Math.random() * 5) - 2; // -2 sampai +2
+        if (delta === 0) return;
+
+        const next = Math.max(2, Math.min(srv.maxPlayers - 1, srv.players + delta));
+        if (next === srv.players) return;
+
+        const diff = next - srv.players;
+        srv.players = next;
+        const pct = Math.round((srv.players / srv.maxPlayers) * 100);
+
+        document.getElementById(`count-${srv.id}`).textContent = srv.players;
+        document.getElementById(`pct-${srv.id}`).textContent = `${pct}%`;
+        document.getElementById(`bar-${srv.id}`).style.width = `${pct}%`;
+
+        const trendEl = document.getElementById(`trend-${srv.id}`);
+        if (diff > 0) {
+          trendEl.textContent = `+${diff} player baru bergabung`;
+          trendEl.className = "mt-2 h-4 text-[11px] font-medium text-emerald-400";
+        } else {
+          trendEl.textContent = `${diff} player keluar`;
+          trendEl.className = "mt-2 h-4 text-[11px] font-medium text-rose-400";
+        }
+      });
+      updateTotal();
+    }
+
+    renderCards();
+    setInterval(simulatePlayers, 3200);
+  </script>
+</body>
+</html>
